@@ -1,5 +1,5 @@
 import java.util.*;
-
+/** This is the abstract class for Student **/
 public abstract class Student {
     protected String name;
     protected int age;
