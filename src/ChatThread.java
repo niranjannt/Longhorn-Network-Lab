@@ -1,3 +1,6 @@
+/**
+ * This is the ChatThread class
+ */
 public class ChatThread implements Runnable {
     /**
      * Task: Simulate concurrent actions like sending friend requests and chatting between students.

@@ -1,5 +1,8 @@
 import java.util.*;
 
+/**
+ * This is the ReferallPathFinder class
+ */
 public class ReferralPathFinder {
     /**
      * Constructor for ReferralPathFinder

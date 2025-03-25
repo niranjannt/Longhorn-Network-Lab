@@ -1,3 +1,6 @@
+/**
+ * This is the FriendRequestThread class
+ */
 public class FriendRequestThread implements Runnable {
     /**
      * Task: Simulate concurrent actions like sending friend requests and chatting between students.

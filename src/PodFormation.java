@@ -1,5 +1,8 @@
 import java.util.*;
 
+/**
+ * This is the PodFormation class
+ */
 public class PodFormation {
     /**
      *Constructor for PodFormation

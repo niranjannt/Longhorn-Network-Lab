@@ -1,5 +1,8 @@
 import java.util.*;
 
+/**
+ * This is the UniversityStudent class
+ */
 public class UniversityStudent extends Student {
     /**
      * This method implements a formula to calculate the connection strength between two students based on the following criteria:

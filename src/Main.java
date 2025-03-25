@@ -1,6 +1,9 @@
 import java.io.IOException;
 import java.util.*;
 
+/**
+ * This is the main testing class
+ */
 public class Main {
     public static void main(String[] args) {
         if (args.length == 0) {

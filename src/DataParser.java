@@ -1,7 +1,9 @@
 import java.io.*;
 import java.util.*;
 
-
+/**
+ * This is the DataParser class
+ */
 public class DataParser {
     /**
      * The DataParser method takes in the name of the file. First, the scanner takes in the input from the filename and then each line is read individually. First the student name is parsed by splitting the Name:, then that string is set to be newname. If there is unproper formatting and after the split there is only one word in the splitarray, then the result is deemed as invalid and then it is processed as null. If the split string contains a number, then it is also deemed as null.
