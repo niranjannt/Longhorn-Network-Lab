@@ -7,7 +7,7 @@ class StudentGraph {
     private Map<UniversityStudent, List<Edge>> graph;
 
     /**
-     * This constructo creates the new Hashmap and adds all the students to it.
+     * This constructor creates the new Hashmap and adds all the students to it.
      * @param students List of university students
      */
     public StudentGraph(List<UniversityStudent> students) {
@@ -68,6 +68,9 @@ class StudentGraph {
     Edge(UniversityStudent student, int weight) {
         this.student = student;
         this.weight = weight;
+    }
+    public String getName(){
+        return student.getName();
     }
 }
 }

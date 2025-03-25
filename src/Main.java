@@ -36,6 +36,16 @@ public class Main {
             graph.addEdge(alice, bob, 5);
             graph.addEdge(alice, charlie, 5);
             graph.addEdge(bob, charlie, 5);
+            System.out.println("All Nodes in Graph:");
+            for (UniversityStudent student : graph.getAllNodes()) {
+                System.out.println(student.getName());
+            }
+
+            // Test getNeighbors for Alice
+            System.out.println("\nNeighbors of Alice:");
+            for (StudentGraph.Edge edge : graph.getNeighbours(alice)) {
+                System.out.println(edge.getName());
+            }
 
             // Display the adjacency list
             graph.displayGraph();
