@@ -106,4 +106,19 @@ public class UniversityStudent extends Student {
     public List<String> getPreviousInternships() {
         return this.previousInternships;
     }
+
+    @Override
+    public String toString() {
+        return "UniversityStudent{" +
+                "name='" + name + '\'' +
+                ", age=" + age +
+                ", gender='" + gender + '\'' +
+                ", year=" + year +
+                ", major='" + major + '\'' +
+                ", GPA=" + gpa +
+                ", roommatePreferences=" + roommatePreferences +
+                ", previousInternships=" + previousInternships +
+                '}';
+    }
+
 }

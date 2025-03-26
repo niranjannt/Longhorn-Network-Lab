@@ -29,7 +29,7 @@ class StudentGraph {
     }
 
     /**
-     * This method obtains all of the neighbouring edges of a specific student.
+     * This method obtains all the neighbouring edges of a specific student.
      * @param student UniversityStudent
      * @return all neighbouring edges
      */

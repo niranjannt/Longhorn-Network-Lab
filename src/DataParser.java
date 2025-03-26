@@ -20,7 +20,7 @@ public class DataParser {
      */
     public static List<UniversityStudent> parseStudents(String filename) throws IOException {
         List<UniversityStudent> newStudents=new ArrayList<>();
-        Scanner input = new Scanner(new File("testing/"+filename));
+        Scanner input = new Scanner(new File("testing/testing_checkpointone/inputs/"+filename));
         String in=" ";
         String newName ="";
         in=input.nextLine();
@@ -28,72 +28,103 @@ public class DataParser {
          String name=input.nextLine();
          String[] nameSplit =name.split("Name: ");
         if(nameSplit.length==1){
-            newName =null; //If the length after splitting is 1, then the input is invalid.
-        }
+            if(nameSplit[0].charAt(0)!='N'){
+                throw new IllegalArgumentException("Missing required field 'Name' in student entry for "+ newName+".");
+            }
+            else {
+                throw new IllegalArgumentException("Incorrect format in line: " + "'" + nameSplit[0] + "'" + "." + " Expected format 'Name: <value>'.");
+            }
+            }
         else {
             newName = nameSplit[1];
-            if (newName.matches(".*[^a-zA-Z].*")) {
-                newName = null;
+            if (newName.matches(".*[^a-zA-Z -].*")) {
+                throw new IllegalArgumentException("Invalid word format for name: "+ "'" + nameSplit[1]+"'"+ " in student entry for "+ newName+".");
             }
         }
          String age=input.nextLine();
          String[] ageSplit =age.split("Age: ");
          String newAge ="";
          if(ageSplit.length==1){
-             newAge =null;
+             if(ageSplit[0].charAt(0)!='A'){
+                 throw new IllegalArgumentException("Missing required field 'Age' in student entry for "+ newName+".");
+             }
+             else {
+
+                 throw new IllegalArgumentException("Incorrect format in line: " + "'" + ageSplit[0] + "'" + "." + " Expected format 'Age: <value>'.");
+             }
          }
          else {
               newAge = ageSplit[1];
              if (newAge.matches(".*[^0-9].*")) {
-                 newAge = null;
+                 throw new NumberFormatException("Invalid number format for age: "+ "'" + ageSplit[1]+"'"+ " in student entry for "+ newName+".");
              }
          }
             String gender=input.nextLine();
             String[] genderSplit =gender.split("Gender: ");
             String newGender ="";
-            if(genderSplit.length==1){
-                newGender =null;
+            if(genderSplit.length==1) {
+                if (genderSplit[0].charAt(0) != 'G') {
+                    throw new IllegalArgumentException("Missing required field 'Gender' in student entry for " + newName + ".");
+                } else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + genderSplit[0] + "'" + "." + " Expected format 'Gender: <value>'.");
+                }
             }
             else {
                 newGender = genderSplit[1];
-                if (!newGender.matches("(?i)Male|Female")) {
-                    newGender = null;
+                if (!newGender.matches("Male|Female")) {
+                    throw new IllegalArgumentException("Invalid word format for gender: "+ "'" + genderSplit[1]+"'"+ " in student entry for "+ newName+".");
                 }
             }
             String year=input.nextLine();
             String[] yearSplit =year.split("Year: ");
             String newYear ="";
             if(yearSplit.length==1){
-                newYear =null;
-            }
+                if(yearSplit[0].charAt(0)!='Y'){
+                    throw new IllegalArgumentException("Missing required field 'Year' in student entry for "+ newName+".");
+                }
+                else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + yearSplit[0] + "'" + "." + " Expected format 'Year: <value>'.");
+                }  }
             else {
                 newYear = yearSplit[1];
                 if (!newYear.matches("[0-4]")) {
-                    newYear = null;
+                    throw new NumberFormatException("Invalid number format for year: "+ "'" + yearSplit[1]+"'"+ " in student entry for "+ newName+".");
                 }
             }
             String major=input.nextLine();
             String[] majorSplit=major.split("Major: ");
             String newMajor ="";
             if(majorSplit.length==1){
-                newMajor =null;
-            }
+                if(majorSplit[0].charAt(0)!='M'){
+                    throw new IllegalArgumentException("Missing required field 'Major' in student entry for "+ newName+".");
+                }
+                else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + majorSplit[0] + "'" + "." + " Expected format 'Major: <value>'.");
+                } }
             else {
                 newMajor = majorSplit[1];
-                if (newMajor.matches(".*\\d.*")) {
-                    newMajor = null;
+                if (newMajor.matches(".*[^a-zA-Z -].*")) {
+                    throw new IllegalArgumentException("Invalid word format for major: "+ "'" + majorSplit[1]+"'"+ " in student entry for "+ newName+".");
                 }
             }
             String GPA=input.nextLine();
             String[] gpaSplit =GPA.split("GPA: ");
             String newGpa ="";
             if(gpaSplit.length==1){
-                newGpa =null;
-            }
+                if(gpaSplit[0].charAt(0)!='G'){
+                    throw new IllegalArgumentException("Missing required field 'GPA' in student entry for "+ newName+".");
+                }
+                else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + gpaSplit[0] + "'" + "." + " Expected format 'GPA: <value>'.");
+                }}
             else {
                 newGpa = gpaSplit[1];
                 if (!newGpa.matches("^[0-4](\\.\\d+)?$") || Double.parseDouble(newGpa) > 4.0) {
-                    newGpa = null;
+                    throw new NumberFormatException("Invalid number format for GPA: "+ "'" + gpaSplit[1]+"'"+ " in student entry for "+ newName+".");
                 }
             }
             List<String> prefList = new ArrayList<>(); // Creates an empty list of Strings
@@ -101,12 +132,18 @@ public class DataParser {
             String[] prefSplit =pref.split("RoommatePreferences: ");
             String newPref ="";
             if(prefSplit.length==1){
-                prefList.clear();
-            }
+                if(prefSplit[0].charAt(0)!='R'){
+                    throw new IllegalArgumentException("Missing required field 'RoommatePreferences' in student entry for "+ newName+".");
+                }
+                else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + prefSplit[0] + "'" + "." + " Expected format 'RoommatePreferences: <value>'.");
+                }}
             else {
                 newPref = prefSplit[1];
-                if (!newPref.matches("[a-zA-Z]+(, *[a-zA-Z]+)*")) {
-                    prefList.clear();
+                if (!newPref.matches("[a-zA-Z -]+(, *[a-zA-Z -]+)*")) {
+                    throw new IllegalArgumentException("Invalid word format for RoommatePreferences: "+ "'" + majorSplit[1]+"'"+ " in student entry for "+ newName+".");
+
                 } else {
                     String[] newPrefSplit = newPref.split(", ");
                     prefList.addAll(Arrays.asList(newPrefSplit));
@@ -117,12 +154,17 @@ public class DataParser {
             String[] prevInternSplit =prevIntern.split("PreviousInternships: ");
             String newPrevIntern ="";
             if(prevInternSplit.length==1){
-                prevInternList.clear();
-            }
+                if(prevInternSplit[0].charAt(0)!='P'){
+                    throw new IllegalArgumentException("Missing required field 'PreviousInternships' in student entry for "+ newName+".");
+                }
+                else {
+
+                    throw new IllegalArgumentException("Incorrect format in line: " + "'" + prevInternSplit[0] + "'" + "." + " Expected format 'PreviousInternships: <value>'.");
+                }}
             else {
                 newPrevIntern = prevInternSplit[1];
-                if (!newPrevIntern.matches("[a-zA-Z]+(, *[a-zA-Z]+)*")) {
-                    prevInternList.clear();
+                if (!newPrevIntern.matches("[a-zA-Z0-9 &.-]+(, *[a-zA-Z0-9 &.-]+)*")) {
+                    throw new IllegalArgumentException("Invalid word format for PreviousInternships: "+ "'" + majorSplit[1]+"'"+ " in student entry for "+ newName+".");
                 } else {
                     String[] newprevInternsplit = newPrevIntern.split(", ");
                     prevInternList.addAll(Arrays.asList(newprevInternsplit));
@@ -135,26 +177,9 @@ public class DataParser {
             int agePlus =0;
             int yearPlus=0;
             double gpaPlus=0;
-            if (newAge == null) {
-                agePlus = 0;
-            }
-            if (newYear == null) {
-                yearPlus = 0;
-
-            }
-            if (newGpa == null) {
-                gpaPlus = 0;
-            }
-            if(newAge !=null) {
                 agePlus = Integer.parseInt(newAge);
-            }
-            if(newYear !=null) {
                 yearPlus = Integer.parseInt(newYear);
-            }
-            if(newGpa !=null) {
                 gpaPlus = Double.parseDouble(newGpa);
-            }
-
        UniversityStudent student=new UniversityStudent(newName, agePlus, newGender, yearPlus, newMajor, gpaPlus, prefList, prevInternList);
        newStudents.add(student);
 
