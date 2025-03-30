@@ -16,6 +16,7 @@ public class UniversityStudent extends Student {
      */
     @Override
     public int calculateConnectionStrength(Student other) {
+
         return 0;
     }
 

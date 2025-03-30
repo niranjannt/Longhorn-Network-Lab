@@ -167,7 +167,12 @@ public class DataParser {
                     throw new IllegalArgumentException("Invalid word format for PreviousInternships: "+ "'" + majorSplit[1]+"'"+ " in student entry for "+ newName+".");
                 } else {
                     String[] newprevInternsplit = newPrevIntern.split(", ");
-                    prevInternList.addAll(Arrays.asList(newprevInternsplit));
+                    if(prevInternSplit[1].equals("None")){
+                    prevInternList.clear();
+                    }
+                    else {
+                        prevInternList.addAll(Arrays.asList(newprevInternsplit));
+                    }
                 }
             }
             if(input.hasNext()) {
