@@ -1,319 +1,175 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/251oQgK1)
-# LonghornNetwork
-## ECE 422C Lab 4, 5, and 6: Networking with Fellow Longhorns!
+# Longhorn Network Lab
 
-### Longhorn Network
-
-### Overview
-This project simulates a social network called **Longhorn Network**, where students are matched with roommates, assigned to pods, and find referral paths for internships.
-
-### Key Objectives
-1. Implement the **Gale-Shapley** algorithm for roommate assignment.
-2. Form pods using **Prim’s algorithm** based on connection strengths.
-3. Find internship referral paths using **Dijkstra’s algorithm**.
-4. Use **multithreading** to simulate real-time actions like friend requests and chatting.
+**ECE 422C Lab 4, 5, and 6**
+**Author:** Niranjan Telkikar
 
 ---
 
-### Getting Started
+## Project Description
 
-### IMPORTANT: Please read through the ENTIRE LAB. Implementation details for a later due date might be important now. In practice, it is important to plan ahead!
+Longhorn Network Lab is a Java-based simulation of a student social network. The system models students as nodes in a weighted, undirected graph and applies classical algorithms to support roommate matching, pod formation, and internship referral discovery. Concurrency is used to simulate asynchronous interactions such as friend requests and chat messaging.
 
-#### Folder Structure
-- `src/`: Contains the main code files.
-- `testing/`: Contains `input_sample.txt` and `output_sample.txt`: Sample input and output file format.
-- `README.md`: Project instructions.
-
-#### Prerequisites
-- **Java**
-- Basic knowledge of graph algorithms, threading, and file I/O.
-- If you are unfamiliar with Gale-Shapley, you will find [these resources] (https://www.sanfoundry.com/java-program-gale-shapley-algorithm/) helpful. We should be going over other algorithms in class.
----
-
-### Instructions
-
-#### Step 1: Setting Up
-1. **Fork** this repository to start working on your own copy. (Not necessary if you can do step 2-6 without any Forbidden Errors)
-2. **Clone** the repository to your local machine:
-   ```bash
-   git clone https://github.com/<your-username>/LonghornNetwork.git
-3. **Choose what you want to add and commit**
-   ```bash
-   git add <filepath/filename>
-   git commit -m "commit message of your choosing"
-4. **Push to your branch**, DO NOT COMMIT OR PUSH TO MAIN
-   ```bash
-   git status ##make sure that main pops up here
-   git push
----
-
-### Step 2: Generate UML Diagram, State Diagram and Javadoc, DUE DATE: Mar 26th, 2024 11:59pm
-
-- **Generate UML Diagram and State Diagram**:
-  - Create a UML diagram based on the class and method signatures.
-  - Include core relationships between classes, such as inheritance, aggregation, and associations.
-  - For the state diagram show the behavior of Longhorn Network, and how each interaction from the core components will occur.
-  
-- **Write Javadoc**:
-  - Generate Javadoc comments for each class and method based on the provided signatures.
-  - Include descriptions of parameters and return types.
----
-
-### Step 3: Implement Core Components DUE DATE FOR EVERYTHING BELOW: Mar 26th, 2024 11:59pm
-
-Follow the steps below to implement the core functionality of the Longhorn Network. Each section provides specific details, common edge cases, and additional clarifications to help you complete the assignment.
-
-#### 1. Data Parsing (`DataParser.java`) and Student Graph ('StudentGraph.java')
-- **Task**: Implement the `parseStudents` method to read student information from a file and create `UniversityStudent` objects. This will help begin implementing StudentGraph.java (see below for details). 
-- **Details**:
-  - Input file format is provided in `input_sample.txt`.
-  - Parse all attributes (e.g., name, age, gender, major, GPA).
-  - Store `roommatePreferences` and `previousInternships` as lists.
-  - Validate input and handle missing or invalid data gracefully.
-
-- **Edge Cases**:
-  - Missing fields (e.g., no roommate preferences).
-  - Incorrect formatting in input file (e.g., missing `:` separator).
-
----
-### Step 4: Implement Core Components DUE DATE FOR EVERYTHING BELOW: Apr 16th, 2024 11:59pm
-
-#### 2. Roommate Matching (`GaleShapley.java`)
-- **Task**: Implement the Gale-Shapley stable matching algorithm to pair students based on roommate preferences.
-- **Details**:
-  - Each student has a list of preferred roommates. Mutual preferences are prioritized.
-  - Students without preferences should remain unpaired.
-  - Handle cases where preferences are incomplete or cyclic.
-
-- **Steps**:
-  - Parse preference lists for all students.
-  - Use a queue for unpaired students to iterate through proposals.
-  - A proposal is accepted if the receiver is unpaired or prefers the proposer over their current roommate.
-
-- **Edge Cases**:
-  - Students with empty or partial preference lists.
-  - Cyclic or conflicting preferences (e.g., Alice prefers Bob, Bob prefers Charlie, Charlie prefers Alice).
+The design follows the provided UML diagram and prescribed method signatures.
 
 ---
 
-#### 3. Pod Formation (`PodFormation.java`)
-- **Task**: Use Prim’s algorithm to form pods (groups of students) by minimizing connection strengths.
-- **Details**:
-  - **Number of Pods**: Divide the students into pods of size ≤ `podSize`.
-  - **Disconnected Graphs**: Assume the input graph can have disconnected components. Each component should form separate pods.
-  - Use connection strength (see **Connection Strength** below) to build the weighted graph.
+## System Architecture
 
-- **Steps**:
-  - Create an adjacency list or matrix representation of the graph.
-  - Apply Prim’s algorithm to construct a Minimum Spanning Tree (MST) for each connected component.
-  - Divide the MST into pods of the specified size (`podSize`).
+### Core Domain Classes
 
-- **Edge Cases**:
-  - Single-node components (a single student forms their own pod).
-  - Graphs with varying numbers of students or incomplete connections.
+#### `Student` (abstract)
 
----
+* Fields: name, age, gender, year, major, GPA, roommatePreferences, previousInternships
+* Method:
 
-#### 4. Referral Path Finding (`ReferralPathFinder.java`)
-- **Task**: Use Dijkstra’s algorithm to find the shortest path (strongest connection) to a student who interned at a specific company.
-- **Details**:
-  - Stronger connections should be treated as "shorter" paths.
-  - Allow user input to specify the target company.
+  * `calculateConnectionStrength(Student other) : int`
 
-- **Steps**:
-  - Invert the connection weights (e.g., use `10 - weight` for stronger connections).
-  - Traverse the graph using Dijkstra’s algorithm from the starting student.
-  - Return the path if a student with the target internship is found.
+#### `UniversityStudent` (extends `Student`)
 
-- **Edge Cases**:
-  - No student with the target internship.
-  - Disconnected graphs with no path to a target.
+* Concrete implementation of connection strength calculation
+* Accessors for all student attributes
+
+Connection strength rules:
+
+* +5 if students are roommates
+* +4 per shared internship
+* +3 if same major
+* +2 if same age
 
 ---
 
-#### 5. Connection Strength (`calculateConnectionStrength`)
-- **Task**: Implement a formula to calculate the connection strength between two students based on the following criteria:
-  - **Roommate**: Add 5 if they are roommates.
-  - **Shared Internships**: Add 4 for each shared internship.
-  - **Same Major**: Add 3 if they share the same major.
-  - **Same Age**: Add 2 if they are the same age.
+### Graph Representation
 
-- **Details**:
-  - This method will be implemented in the `UniversityStudent` class as an override of the abstract method in `Student`.
-  - Ensure the method accurately accounts for all the above factors to return the correct connection strength.
+#### `StudentGraph`
 
-- **Edge Cases**:
-  - Students with no shared attributes (e.g., no roommate, no shared internships, etc.).
-  - Students with no chat history or no defined pod membership.
-  - Students who are roommates but have no other connections.
+* Representation: adjacency list
+* Internal structure:
 
----
+  * `Map<UniversityStudent, List<Edge>>`
 
-#### 6. Multithreading (`FriendRequestThread` and `ChatThread`)
-- **Task**: Simulate concurrent actions like sending friend requests and chatting between students.
-- **Details**:
-  - Use threads to manage these interactions concurrently, simulating real-time behavior.
-  - Ensure thread-safe operations when updating shared resources such as `chatHistory`.
+Methods:
 
-- **Steps**:
-  1. Use `ExecutorService` to manage multiple threads efficiently.
-  2. Implement thread-safe methods using synchronized blocks or concurrent data structures to handle:
-     - Friend requests: Add students to each other’s friend lists.
-     - Messaging: Update chat histories between students.
-  3. Log interactions (e.g., "Alice sent a friend request to Bob") for debugging and verification.
+* Constructor initializes nodes
+* `addEdge(student1, student2, weight)`
+* `getNeighbors(student)`
+* `getAllNodes()`
+* `displayGraph()`
 
-- **Testing**:
-  - Test with overlapping friend requests and chat threads to ensure thread safety and proper synchronization.
-  - Verify that all friend requests and messages are processed without data corruption or missed updates.
+Edges are undirected and only added if connection strength > 0.
+
+#### `Edge`
+
+* Fields:
+
+  * `UniversityStudent student`
+  * `int weight`
 
 ---
 
-#### 7. Testing and Validation
-- **Sample Input**:
-  - Use the provided `input_sample.txt` to verify your implementation.
-  - Ensure all attributes in the input file (e.g., roommate preferences, internships) are parsed correctly.
+### Algorithms
 
-- **Expected Output**:
-  - Roommate Assignments:
-    - Each student should be matched with their highest-priority roommate if mutually possible.
-  - Pods:
-    - Pods should have no more than the specified `podSize`.
-    - Each pod should consist of students with strong connection strengths.
-  - Referral Paths:
-    - The path to a student with the specified internship should have the shortest total connection cost.
+#### Roommate Matching
 
-- **Edge Cases**:
-  1. **Incomplete Data**:
-     - Students with missing roommate preferences, no internships, or incomplete attributes.
-  2. **Disconnected Graphs**:
-     - Ensure that all connected components are handled independently.
-  3. **Isolated Nodes**:
-     - A single student with no connections should form their own pod.
-  4. **Multithreading**:
-     - Overlapping threads for friend requests and messaging must not corrupt shared resources.
-     - Ensure all threads finish execution within a reasonable time frame.
+**Class:** `GaleShapley`
 
-- **Validation**:
-  - Compare the output of your implementation with the provided `output_sample.txt`.
-  - Write your own additional test cases to ensure robustness and correctness.
-
-### Step 5: Implement Core Components DUE DATE FOR EVERYTHING BELOW: Apr 30th, 2024 11:59pm
-
-#### SWING UI
-
-##### An implementation of an user interface using Swing UI. An easy implementation would be to visualize the student graph as either an adjacency list or adjacency matrix, as well as visualizing the roommates, pod formations. More directions on SWING UI will be released on April 16th. 
-
+* Implements the Gale–Shapley stable matching algorithm
+* Uses preference lists from input data
+* Students without preferences remain unmatched
 
 ---
 
-### Suggestions for `StudentGraph`
+#### Pod Formation
 
-The `StudentGraph` class is intentionally left for you to design and implement. This component is critical for both pod formation (using Prim’s algorithm) and referral path finding (using Dijkstra’s algorithm). Follow the steps below to implement it effectively.
+**Class:** `PodFormation`
 
----
-
-#### 1. Purpose of the Graph
-The `StudentGraph` represents the relationships between students as a weighted graph. Each student is a node, and the connection strength between two students is an edge with a corresponding weight.
-
----
-
-#### 2. Key Requirements
-The graph should support the following:
-1. Adding students as nodes.
-2. Adding edges between students with weights (connection strengths).
-3. Efficient traversal for algorithms like Prim’s and Dijkstra’s.
+* Uses Prim’s algorithm to construct a Minimum Spanning Tree for each connected component
+* MSTs are partitioned into pods of size ≤ `podSize`
+* Connection strength is used directly as the edge weight
 
 ---
 
-#### 3. Recommended Design
-- Use an **Adjacency List** for the graph representation:
-  - Each student (node) maps to a list of edges, where each edge connects to another student and has a weight.
-  - Example:
-    ```
-    Alice -> [(Bob, 7), (Charlie, 5)]
-    Bob   -> [(Alice, 7), (Charlie, 2)]
-    ```
+#### Referral Path Finding
+
+**Class:** `ReferralPathFinder`
+
+* Uses Dijkstra’s algorithm to find the strongest referral path
+* Edge weights are inverted during traversal (e.g., `10 - weight`)
+* Terminates when a student with the target internship company is reached
 
 ---
 
-#### 4. Methods to Implement
-Here are the key methods you should include in the `StudentGraph` class:
+## Multithreading
 
-1. **Constructor**:
-   - Initialize the graph structure (e.g., an adjacency list).
-   - Add all students to the graph.
+### Concurrent Interactions
 
-2. **Add Edge**:
-   - Add a weighted edge between two students.
-   - Ensure the graph is undirected by adding the edge in both directions.
+#### `FriendRequestThread`
 
-3. **Get Neighbors**:
-   - Return a list of edges connected to a specific student.
-   - Useful for traversal algorithms like Prim’s and Dijkstra’s.
+* Simulates sending and accepting friend requests
 
-4. **Get All Nodes**:
-   - Return all nodes (students) in the graph.
-   - Useful for initializing traversal algorithms.
+#### `ChatThread`
 
----
+* Simulates messaging between students
 
-#### 5. Implementation Steps
-1. **Build the Graph**:
-   - Iterate over all pairs of students.
-   - For each pair, calculate the connection strength using `calculateConnectionStrength`.
-   - Add an edge between the two students with the calculated weight.
+Concurrency Details:
 
-2. **Example Scenario**:
-   - Given students Alice, Bob, and Charlie:
-     - If Alice has a connection strength of 7 with Bob, and 5 with Charlie:
-       ```
-       Alice -> [(Bob, 7), (Charlie, 5)]
-       Bob   -> [(Alice, 7)]
-       Charlie -> [(Alice, 5)]
-       ```
+* Threads implement `Runnable`
+* `ExecutorService` is used for thread management
+* Shared resources are protected using synchronization or concurrent collections
 
 ---
 
-#### 6. Testing the Graph
-Test your graph implementation before using it in algorithms:
-- Print the adjacency list to ensure edges and weights are correct.
-- Test with edge cases:
-  1. Students with no connections.
-  2. Students with identical connection strengths to multiple others.
+## Utilities
+
+#### `DataParser`
+
+* Parses student data from input files
+* Handles missing or malformed fields gracefully
+
+#### `Main`
+
+* Program entry point
+* Orchestrates parsing, graph construction, algorithm execution, and thread simulation
 
 ---
 
-### Notes for Students
-- The `StudentGraph` class provides the foundation for both pod formation and referral path finding. Ensure your implementation is robust and efficient.
-- Use the provided method signatures and adjust as needed to meet the requirements of Prim’s and Dijkstra’s algorithms.
-- Ask questions during lab sessions or office hours if you’re stuck. Debugging the graph structure is critical for completing this assignment successfully.
+## UML Diagram
 
-## FAQs
+The system structure and class relationships follow the provided UML diagram:
 
-### 1. Should we use inverted edge weights (10 - weight) in `PodFormation`?
-- **No**, inverted edge weights are only used in the referral path finder to prioritize stronger connections as shorter paths.
-- For pod formation, use the **calculated connection strength** directly to minimize the total weight of the pods. This ensures that pods are formed based on the strongest relationships between students.
+* Inheritance: `UniversityStudent` → `Student`
+* Aggregation: `StudentGraph` → `Edge`
+* Associations: algorithms operate over `StudentGraph`
 
 ---
 
-### 2. How do we get disconnected graphs as mentioned in the edge cases?
-- Students are disconnected if their **connection strength is 0**, meaning they share no attributes such as internships, pods, etc.
-- Disconnected graphs occur naturally when there are groups of students with no connections to each other.
-  - For example:
-    ```
-    Component 1: Alice - Bob
-    Component 2: Charlie
-    ```
-- **Important**: 
-  - Do not add an edge for pairs of students with a connection strength of 0.
-  - These students are simply not connected in the graph.
+## Assumptions and Constraints
+
+* Student names are unique
+* No edges are created for zero-strength connections
+* Disconnected graph components are handled independently
+* Algorithms must terminate gracefully when no valid solution exists
 
 ---
 
-### 3. Can two students have the exact same name?
-- **No**, all student names are guaranteed to be distinct in this assignment.
-- You can safely use student names to uniquely identify nodes in the graph and validate roommate preferences.
+## Technologies Used
+
+* Java
+* Java Collections Framework
+* Java Concurrency Utilities
 
 ---
 
+## Testing
 
+* Verified using provided `input_sample.txt` and `output_sample.txt`
+* Additional edge cases tested:
+
+  * Isolated nodes
+  * Disconnected components
+  * Concurrent friend requests and chat threads
+
+---
+
+## Notes
+
+This implementation adheres strictly to the provided UML diagram and lab specifications, focusing on correctness, modularity, and algorithmic clarity.
